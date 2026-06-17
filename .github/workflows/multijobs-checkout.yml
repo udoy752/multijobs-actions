@@ -1,0 +1,46 @@
+name: Building Multiple Jobs Checkout 
+
+on: 
+  push: 
+    branches: 
+      - main 
+
+jobs: 
+  build: 
+    name: Building Application 
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: Checkout Repository 
+        uses: actions/checkout@v4 
+      - name: Building Application 
+        run: | 
+          echo "Building...."
+          echo "Completed!! successfully Build!!!" 
+  test: 
+    name: Testing Application  
+    needs: build
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: Testing Application 
+        run: | 
+          echo "testing started..."
+          echo "Testing Completed!!" 
+  deploy: 
+    name: Deploying Application 
+    needs: [build, test]
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: Deploying Application 
+        run: | 
+          echo "Deploying Application..."
+          echo "deployed successfully!!!"
+  notify: 
+    name: Notify Deploy 
+    needs: deploy 
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: Notify Application Deployment
+        run: | 
+          echo "Notify started.."
+          echo "Notification done..."
+
